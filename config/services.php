@@ -38,7 +38,7 @@ return [
     'app_store_connect' => [
         'issuer_id' => env('ASC_ISSUER_ID'),
         'key_id' => env('ASC_KEY_ID'),
-        'private_key' => resource_path('appstore/' . env('ASC_PRIVATE_KEY')), // PEM contents or path managed by secrets
+        'private_key' => resource_path('appstore/'.env('ASC_PRIVATE_KEY')), // PEM contents or path managed by secrets
         'vendor_id' => env('ASC_VENDOR_ID'),
         'base_url' => env('ASC_BASE_URL', 'https://api.appstoreconnect.apple.com'),
     ],
@@ -47,9 +47,20 @@ return [
         'client_id' => env('APPLE_ADS_CLIENT_ID'),
         'team_id' => env('APPLE_ADS_TEAM_ID'),
         'key_id' => env('APPLE_ADS_KEY_ID'),
-        'private_key' => resource_path('appleads/' . env('APPLE_ADS_PRIVATE_KEY')),
-        'org_id' => env('APPLE_ADS_ORG_ID'),
-        'base_url' => env('APPLE_ADS_BASE_URL', 'https://api.searchads.apple.com/api/v5'),
+        // Keep this outside the repository. It can be an absolute path or a
+        // path relative to the application root.
+        'private_key' => env('APPLE_ADS_PRIVATE_KEY'),
+        'org_id' => env('APPLE_ADS_ORG_ID'), // Legacy v5 only.
+        // JSON maps keyed by a stable local alias, e.g. {"tmr":"19821691"}.
+        'organizations' => json_decode((string) env('APPLE_ADS_ORGANIZATIONS', '{}'), true) ?: [],
+        'ad_account_id' => env('APPLE_ADS_AD_ACCOUNT_ID'),
+        // JSON maps keyed by the same alias, e.g. {"tmr":"123456789"}.
+        'ad_accounts' => json_decode((string) env('APPLE_ADS_AD_ACCOUNTS', '{}'), true) ?: [],
+        'api_version' => env('APPLE_ADS_API_VERSION', 'platform'),
+        'currency' => env('APPLE_ADS_CURRENCY', 'USD'),
+        'base_url' => env('APPLE_ADS_BASE_URL', 'https://api.ads.apple.com/v1'),
+        'token_url' => env('APPLE_ADS_TOKEN_URL', 'https://appleid.apple.com/auth/oauth2/token'),
+        'access_token' => env('APPLE_ADS_ACCESS_TOKEN'),
     ],
 
     'fixer' => [
