@@ -51,7 +51,7 @@ The mutable campaign fields are `--name`, `--daily-budget`, `--status` (`ENABLED
 ```sh
 # Performance and keyword discovery
 php artisan appleads:platform accounts:discover --json
-php artisan appleads:platform reports:campaigns --campaign-id=123 --start=2026-11-01 --end=2026-11-30 --json
+php artisan appleads:platform reports:campaigns --start=2026-11-01 --end=2026-11-30 --json
 php artisan appleads:platform reports:campaigns --org=tmr --campaign-id=123 --start=2026-11-01 --end=2026-11-30 --json
 php artisan appleads:platform reports:keywords --campaign-id=123 --start=2026-11-01 --end=2026-11-30 --json
 php artisan appleads:platform keywords:list --campaign-id=123 --json

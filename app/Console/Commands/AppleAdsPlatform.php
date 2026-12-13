@@ -65,7 +65,9 @@ class AppleAdsPlatform extends Command
             'keywords:create' => ['POST', 'keywords', $this->requiredPayload($payload), true],
             'keywords:update' => ['PUT', 'keywords/'.$this->requiredOption('keyword-id'), $this->requiredPayload($payload), true],
             'keywords:list' => ['POST', 'keywords/query', $this->keywordQuery($payload), false],
-            'reports:campaigns', 'reports:keywords', 'reports:search-terms' => ['POST', 'reports/apps/'.substr($operation, 8).'/query', $this->reportQuery($payload), false],
+            'reports:campaigns' => ['POST', 'reports/apps/campaigns/query', $this->reportQuery($payload, $operation), false],
+            'reports:keywords' => ['POST', 'reports/apps/keywords/query', $this->reportQuery($payload, $operation), false],
+            'reports:search-terms' => ['POST', 'reports/apps/searchterms/query', $this->reportQuery($payload, $operation), false],
             default => throw new \InvalidArgumentException('Unsupported operation.'),
         };
     }
@@ -79,10 +81,10 @@ class AppleAdsPlatform extends Command
         return $payload;
     }
 
-    private function reportQuery(array $payload): array
+    private function reportQuery(array $payload, string $operation): array
     {
         $payload['timeRange'] ??= ['start' => $this->requiredOption('start'), 'end' => $this->requiredOption('end'), 'timeZone' => 'UTC', 'granularity' => 'DAILY'];
-        if ($this->option('campaign-id')) {
+        if ($operation !== 'reports:campaigns' && $this->option('campaign-id')) {
             $payload['filters'] = array_merge($payload['filters'] ?? [], [['field' => 'campaignId', 'operator' => 'EQUALS', 'value' => (int) $this->option('campaign-id')]]);
         }
 
