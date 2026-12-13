@@ -100,8 +100,30 @@ class SyncAppStoreSales implements ShouldQueue
             'client' => Arr::get($row, 'Client') ?: null,
             'order_type' => Arr::get($row, 'Order Type') ?: null,
             'row_hash' => hash('sha256', $hashSource),
-            'raw' => $row,
+            'raw' => $this->jsonSafe($row),
         ];
+    }
+
+    /** @param array<string, mixed> $row */
+    protected function jsonSafe(array $row): array
+    {
+        $safe = [];
+
+        foreach ($row as $key => $value) {
+            $safeKey = is_string($key) && preg_match('//u', $key) !== 1
+                ? (iconv('UTF-8', 'UTF-8//IGNORE', $key) ?: '')
+                : $key;
+
+            if (is_array($value)) {
+                $safe[$safeKey] = $this->jsonSafe($value);
+            } elseif (is_string($value) && preg_match('//u', $value) !== 1) {
+                $safe[$safeKey] = iconv('UTF-8', 'UTF-8//IGNORE', $value) ?: '';
+            } else {
+                $safe[$safeKey] = $value;
+            }
+        }
+
+        return $safe;
     }
 
     protected function normalizeDate(?string $value): ?string

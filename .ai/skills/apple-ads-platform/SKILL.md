@@ -1,6 +1,6 @@
 ---
 name: apple-ads-platform
-description: Inspect and operate Apple Ads campaigns in this Laravel project through its agent-safe Artisan CLI. Use for campaign performance, keywords, bids, campaign creation, or Apple Ads Platform API testing.
+description: Inspect Apple Ads campaigns and App Store Connect sales in this Laravel project through its agent-safe Artisan CLI. Use for campaign performance, keywords, bids, revenue, downloads, or country-level analysis.
 ---
 
 # Apple Ads Platform operations
@@ -52,6 +52,27 @@ php artisan appleads:platform campaigns:create --payload=@campaign.json --json
 
 Only rerun the exact command with `--confirm` when the user has authorized the specified remote change. `campaigns:create` and `adgroups:create` require the Platform API and complete Apple payloads; do not invent targeting, promoted app, creative, or bid-strategy values.
 
+## App Store Connect sales context
+
+Use App Store Connect together with Apple Ads when evaluating paid acquisition. Its Sales and Trends report is the source of actual units and developer proceeds; it is not an attribution report, so do not claim a specific Apple Ads campaign caused a download without an attribution method.
+
+The direct report needs the existing `ASC_ISSUER_ID`, `ASC_KEY_ID`, `ASC_PRIVATE_KEY`, and `ASC_VENDOR_ID` configuration. Never print these values. Start with a read-only report:
+
+```sh
+php artisan appstoreconnect:sales:report --date=YYYY-MM-DD --json
+```
+
+For a period, use locally synced report data:
+
+```sh
+php artisan appstoreconnect:sales:summary --from=YYYY-MM-DD --to=YYYY-MM-DD --app-id=<apple-id> --group-by=country --json
+php artisan appstoreconnect:sales:summary --from=YYYY-MM-DD --to=YYYY-MM-DD --group-by=app --json
+```
+
+The summary keeps proceeds separate by `currency_of_proceeds`; never total values across currencies. `units` cover the selected App Store product types, not automatically only first-time downloads. When the necessary date is missing locally, ask before running `sales:sync --date=YYYY-MM-DD`, since it persists the fetched report in the local database.
+
+To compare ads with store results, align the Apple Ads report dates, app ID, country, product type, and currency. Present the result as correlation unless a reliable attribution source is available.
+
 ## Official references
 
 - [Apple Ads Platform API overview](https://developer.apple.com/documentation/apple-ads-platform-api)
@@ -59,5 +80,6 @@ Only rerun the exact command with `--confirm` when the user has authorized the s
 - [Campaign endpoints and payload schemas](https://developer.apple.com/documentation/apple-ads-platform-api/campaigns-endpoints)
 - [Keyword endpoints](https://developer.apple.com/documentation/apple-ads-platform-api/keywords-endpoints)
 - [App Store reporting endpoints](https://developer.apple.com/documentation/apple-ads-platform-api/apps-reports-endpoints)
+- [App Store Connect Sales and Trends Reports](https://developer.apple.com/documentation/appstoreconnectapi/download-sales-and-trends-reports)
 
 Apple’s former Campaign Management API v5 is deprecated and ends on 26 January 2027. Use it only when the project is explicitly configured with `APPLE_ADS_API_VERSION=v5` for migration work.

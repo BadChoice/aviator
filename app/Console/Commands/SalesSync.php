@@ -15,7 +15,7 @@ class SalesSync extends Command
      *
      * @var string
      */
-    protected $signature = 'sales:sync {--date=}';
+    protected $signature = 'sales:sync {--date=} {--sync : Run the sales sync immediately instead of dispatching it to the queue}';
 
     /**
      * The console command description.
@@ -32,10 +32,19 @@ class SalesSync extends Command
         $dateOption = $this->option('date');
         $date = $dateOption ? Carbon::parse($dateOption) : null;
 
-        Bus::chain([
-            new SyncAppStoreSales($date),
-            new UpdateSalesNormalizedProceeds($date, onlyMissing: false),
-        ])->dispatch();
+        $syncSales = new SyncAppStoreSales($date);
+        $normalizeProceeds = new UpdateSalesNormalizedProceeds($date, onlyMissing: false);
+
+        if ($this->option('sync')) {
+            app()->call([$syncSales, 'handle']);
+            app()->call([$normalizeProceeds, 'handle']);
+
+            $this->components->info('Sales sync completed'.($date ? ' for '.$date->toDateString() : ''));
+
+            return self::SUCCESS;
+        }
+
+        Bus::chain([$syncSales, $normalizeProceeds])->dispatch();
 
         $this->components->info('Sales sync dispatched'.($date ? ' for '.$date->toDateString() : ''));
 

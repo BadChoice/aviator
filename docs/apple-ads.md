@@ -70,3 +70,18 @@ For `campaigns:create` and `adgroups:create`, compose the complete payload from 
 ## Apple API migration
 
 Apple has deprecated Campaign Management API v5 and says it will sunset on 26 January 2027. This client uses the Platform API by default; legacy v5 remains an opt-in transition setting. See [Apple’s Platform API](https://developer.apple.com/documentation/apple-ads-platform-api).
+
+## App Store Connect sales context
+
+Use the App Store Connect commands alongside Apple Ads to assess units and developer proceeds by country. These are read-only:
+
+```sh
+# Direct, unmodified daily Sales and Trends report from Apple.
+php artisan appstoreconnect:sales:report --date=2026-12-10 --json
+
+# Locally synced data, grouped by market or app. Proceeds are kept separate by currency.
+php artisan appstoreconnect:sales:summary --from=2026-11-01 --to=2026-11-30 --app-id=6740811766 --group-by=country --json
+php artisan appstoreconnect:sales:summary --from=2026-11-01 --to=2026-11-30 --group-by=app --json
+```
+
+Run the existing `sales:sync --date=YYYY-MM-DD` job to persist a daily report before requesting a local summary. `Units` are reported by Apple product type; filter with `--product-type` when comparing downloads to ads.

@@ -40,8 +40,16 @@ class AppStoreConnect
         if ($response->successful()) {
             $body = $response->body();
 
-            if ($response->header('Content-Encoding') === 'gzip') {
-                $body = gzdecode($body);
+            for ($layer = 0; $layer < 10 && str_starts_with($body, "\x1f\x8b"); $layer++) {
+                $decoded = gzdecode($body);
+                if ($decoded === false) {
+                    throw new \RuntimeException('Unable to decode the App Store Connect gzip response.');
+                }
+                $body = $decoded;
+            }
+
+            if (str_starts_with($body, "\x1f\x8b")) {
+                throw new \RuntimeException('App Store Connect response exceeded the supported gzip nesting depth.');
             }
 
             return $gziped ? $body : json_decode($body, true, flags: JSON_THROW_ON_ERROR);
