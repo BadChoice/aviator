@@ -15,7 +15,7 @@ class AppleAds
         private readonly string $teamId,
         private readonly string $keyId,
         private readonly string $privateKey,
-        private readonly string $contextId,
+        private readonly ?string $contextId,
         private readonly string $baseUrl,
         private readonly string $tokenUrl,
         private readonly string $currency,
@@ -50,6 +50,42 @@ class AppleAds
             tokenUrl: (string) config('services.apple_ads.token_url'),
             currency: (string) config('services.apple_ads.currency'),
             isPlatformApi: $isPlatformApi,
+            accessToken: filled(config('services.apple_ads.access_token')) ? trim((string) config('services.apple_ads.access_token')) : null,
+        );
+    }
+
+    /**
+     * Build a Platform API client for endpoints that intentionally have no
+     * ad-account context, such as the ACL discovery endpoint.
+     */
+    public static function makeUnscopedPlatform(): self
+    {
+        $keyPath = config('services.apple_ads.private_key');
+
+        if (! is_string($keyPath) || $keyPath === '' || ! is_readable($keyPath)) {
+            throw new AppleAdsException('APPLE_ADS_PRIVATE_KEY must point to a readable private key outside the repository.');
+        }
+
+        if (config('services.apple_ads.api_version') !== 'platform') {
+            throw new AppleAdsException('The accounts:discover operation requires APPLE_ADS_API_VERSION=platform.');
+        }
+
+        foreach (['client_id', 'team_id', 'key_id'] as $setting) {
+            if (blank(config("services.apple_ads.{$setting}"))) {
+                throw new AppleAdsException('Missing Apple Ads configuration: APPLE_ADS_'.strtoupper($setting).'.');
+            }
+        }
+
+        return new self(
+            clientId: trim((string) config('services.apple_ads.client_id')),
+            teamId: trim((string) config('services.apple_ads.team_id')),
+            keyId: trim((string) config('services.apple_ads.key_id')),
+            privateKey: (string) file_get_contents($keyPath),
+            contextId: null,
+            baseUrl: rtrim((string) config('services.apple_ads.base_url'), '/'),
+            tokenUrl: (string) config('services.apple_ads.token_url'),
+            currency: (string) config('services.apple_ads.currency'),
+            isPlatformApi: true,
             accessToken: filled(config('services.apple_ads.access_token')) ? trim((string) config('services.apple_ads.access_token')) : null,
         );
     }
@@ -156,12 +192,19 @@ class AppleAds
 
     private function request(): PendingRequest
     {
-        return Http::acceptJson()
+        $request = Http::acceptJson()
             ->asJson()
             ->timeout(30)
             ->retry(2, 250, throw: false)
-            ->withToken($this->token())
-            ->withHeaders(['X-AP-Context' => ($this->isPlatformApi ? 'adAccountId=' : 'orgId=').$this->contextId]);
+            ->withToken($this->token());
+
+        if ($this->contextId !== null) {
+            $request = $request->withHeaders([
+                'X-AP-Context' => ($this->isPlatformApi ? 'adAccountId=' : 'orgId=').$this->contextId,
+            ]);
+        }
+
+        return $request;
     }
 
     private function token(): string

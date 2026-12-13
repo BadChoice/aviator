@@ -74,3 +74,21 @@ it('uses the Platform API query, context, and partial-update format', function (
         && $request['status'] === 'PAUSED'
         && ! isset($request['campaign']));
 });
+
+it('allows unscoped Platform API discovery calls without an ad account header', function (): void {
+    Http::fake([
+        'https://api.ads.apple.com/v1/acls' => Http::response(['data' => []], 200),
+    ]);
+
+    $client = new AppleAds(
+        clientId: 'client', teamId: 'team', keyId: 'key', privateKey: 'unused', contextId: null,
+        baseUrl: 'https://api.ads.apple.com/v1', tokenUrl: 'https://appleid.apple.com/auth/oauth2/token',
+        currency: 'EUR', isPlatformApi: true, accessToken: 'test-token',
+    );
+
+    $client->platform('GET', 'acls');
+
+    Http::assertSent(fn ($request) => $request->method() === 'GET'
+        && $request->url() === 'https://api.ads.apple.com/v1/acls'
+        && ! $request->hasHeader('X-AP-Context'));
+});

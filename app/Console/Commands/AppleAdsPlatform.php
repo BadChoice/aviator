@@ -10,7 +10,7 @@ use JsonException;
 class AppleAdsPlatform extends Command
 {
     protected $signature = 'appleads:platform
-        {operation : campaigns:create|adgroups:create|keywords:list|keywords:create|keywords:update|reports:campaigns|reports:keywords|reports:search-terms}
+        {operation : accounts:discover|campaigns:create|adgroups:create|keywords:list|keywords:create|keywords:update|reports:campaigns|reports:keywords|reports:search-terms}
         {--payload= : JSON object. Required for create/update; optional extra report filters.}
         {--campaign-id= : Campaign ID used for keyword and report queries}
         {--adgroup-id= : Ad group ID used to list/create keywords}
@@ -30,7 +30,10 @@ class AppleAdsPlatform extends Command
             if ($write && ! $this->option('confirm')) {
                 return $this->respond(['dry_run' => true, 'method' => $method, 'path' => $path, 'payload' => $payload]);
             }
-            $response = AppleAds::make($this->option('org'))->platform($method, $path, $payload);
+            $client = $this->argument('operation') === 'accounts:discover'
+                ? AppleAds::makeUnscopedPlatform()
+                : AppleAds::make($this->option('org'));
+            $response = $client->platform($method, $path, $payload);
 
             return $this->respond(['dry_run' => false, 'data' => $response]);
         } catch (AppleAdsException|JsonException|\InvalidArgumentException $exception) {
@@ -56,6 +59,7 @@ class AppleAdsPlatform extends Command
         }
 
         return match ($operation) {
+            'accounts:discover' => ['GET', 'acls', [], false],
             'campaigns:create' => ['POST', 'campaigns', $this->requiredPayload($payload), true],
             'adgroups:create' => ['POST', 'adgroups', $this->requiredPayload($payload), true],
             'keywords:create' => ['POST', 'keywords', $this->requiredPayload($payload), true],
