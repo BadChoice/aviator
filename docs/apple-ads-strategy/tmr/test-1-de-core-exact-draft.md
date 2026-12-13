@@ -1,6 +1,6 @@
 # Draft — Test 1: DE Core Exact
 
-Status: **draft only**. No Apple Ads mutation has been applied.
+Status: **running**. Phase A, B, and C were applied on 2026-12-13.
 
 ## Audit finding
 
@@ -83,6 +83,17 @@ Initial DE core-intent set:
 
 Each keyword is an individual mutation. Review the concrete payloads in [test-1-de-core-exact-keywords.json](test-1-de-core-exact-keywords.json) before applying them.
 
+Applied keyword IDs:
+
+| Keyword | ID | Status |
+| --- | ---: | --- |
+| `point and click adventure` | 2416856215 | RUNNING |
+| `point and click spiel` | 2416855132 | RUNNING |
+| `grafik adventure` | 2416856173 | RUNNING |
+| `rätsel adventure` | 2416856654 | RUNNING |
+| `humor adventure` | 2416854606 | RUNNING |
+| `story adventure` | 2416854854 | RUNNING |
+
 ## Phase C — campaign negative
 
 `hello neighbor` appeared through the existing broad `escape game` keyword. Add it as an exact campaign negative so it applies to both existing and new ad groups without excluding the broader adventure audience.
@@ -102,3 +113,5 @@ Applied on 2026-12-13 at 11:03 UTC. Negative keyword ID: `2388659255`.
 
 - **Scale / keep:** at least one install or paid-unit signal with CPA at or below 3.50 EUR, or clear relevant engagement while the sample remains below 30 taps.
 - **Stop / revise:** 30+ Test 1 taps with zero installs, a clear irrelevant-query pattern, or 20 EUR cumulative Test 1 spend without evidence of paid-unit lift.
+
+Scheduled review points: 2026-12-20 (7 days) and 2026-12-27 (14 days).

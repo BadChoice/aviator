@@ -62,3 +62,12 @@ Use one entry for every material product-page, pricing, campaign, ad-group, keyw
 - **Guardrail:** no budget or CPA change; Phase B keywords remain uncreated pending explicit approval.
 - **Result:** both resources were accepted by Apple and report `RUNNING` / `ENABLED`.
 - **Decision:** prepare and review the six Phase B exact-keyword payloads before applying them.
+
+## 2026-12-13 — Test 1 Phase B applied
+
+- **Scope:** DE Core Exact — Test 1 ad group (`2153563724`).
+- **Change:** created six enabled exact-match keywords: `point and click adventure`, `point and click spiel`, `grafik adventure`, `rätsel adventure`, `humor adventure`, and `story adventure`.
+- **Hypothesis:** exact core-intent terms will provide a clean, measurable acquisition signal distinct from the existing broad and competitor-heavy Manual group.
+- **Guardrail:** no keyword-level bids, budget, or CPA change. Cumulative Test 1 spend is capped at 20 EUR.
+- **Result:** all six keyword resources are `RUNNING`; their IDs are documented in the Test 1 file.
+- **Decision:** collect read-only Apple Ads and App Store Connect data on 2026-12-20 and 2026-12-27 before making another material change.

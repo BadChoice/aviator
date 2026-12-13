@@ -1,0 +1,21 @@
+{
+  "campaignId": 2144160696,
+  "name": "DE — Core Exact — Test 1",
+  "status": "ENABLED",
+  "startTime": "2026-12-13T17:35:47.000Z",
+  "automatedKeywordsOptIn": false,
+  "pricingModel": "CPT",
+  "targeting": {
+    "deviceClass": {
+      "include": ["IPHONE", "IPAD"]
+    }
+  },
+  "bidStrategy": {
+    "bidStrategyType": "MAX_CONVERSIONS",
+    "bidStrategyGoal": "INSTALL",
+    "bid": {
+      "amount": "0",
+      "currency": "EUR"
+    }
+  }
+}
