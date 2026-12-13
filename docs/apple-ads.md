@@ -51,7 +51,9 @@ The mutable campaign fields are `--name`, `--daily-budget`, `--status` (`ENABLED
 ```sh
 # Performance and keyword discovery
 php artisan appleads:platform accounts:discover --json
+php artisan appleads:platform adgroups:list --campaign-id=123 --json
 php artisan appleads:platform reports:campaigns --start=2026-11-01 --end=2026-11-30 --json
+php artisan appleads:platform reports:adgroups --campaign-id=123 --start=2026-11-01 --end=2026-11-30 --json
 php artisan appleads:platform reports:campaigns --org=tmr --campaign-id=123 --start=2026-11-01 --end=2026-11-30 --json
 php artisan appleads:platform reports:keywords --campaign-id=123 --start=2026-11-01 --end=2026-11-30 --json
 php artisan appleads:platform keywords:list --campaign-id=123 --json
@@ -59,6 +61,7 @@ php artisan appleads:platform keywords:list --campaign-id=123 --json
 # The payload is sent unchanged to the Platform API only with --confirm.
 php artisan appleads:platform keywords:update --keyword-id=456 --payload='{"bid":{"amount":"1.20","currency":"EUR"},"status":"ENABLED"}' --confirm --json
 php artisan appleads:platform keywords:create --payload='{"adGroupId":789,"text":"productivity","matchType":"EXACT","status":"ENABLED","bid":{"amount":"1.20","currency":"EUR"}}' --confirm --json
+php artisan appleads:platform negative-keywords:create --payload='{"campaignId":123,"text":"unrelated game","matchType":"EXACT","status":"ENABLED"}' --confirm --json
 php artisan appleads:platform campaigns:create --payload=@campaign.json --confirm --json
 php artisan appleads:platform adgroups:create --payload=@adgroup.json --confirm --json
 ```

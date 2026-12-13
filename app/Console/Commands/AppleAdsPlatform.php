@@ -10,7 +10,7 @@ use JsonException;
 class AppleAdsPlatform extends Command
 {
     protected $signature = 'appleads:platform
-        {operation : accounts:discover|campaigns:create|adgroups:create|keywords:list|keywords:create|keywords:update|reports:campaigns|reports:keywords|reports:search-terms}
+        {operation : accounts:discover|campaigns:create|adgroups:list|adgroups:create|keywords:list|keywords:create|keywords:update|negative-keywords:create|reports:campaigns|reports:adgroups|reports:keywords|reports:search-terms}
         {--payload= : JSON object. Required for create/update; optional extra report filters.}
         {--campaign-id= : Campaign ID used for keyword and report queries}
         {--adgroup-id= : Ad group ID used to list/create keywords}
@@ -61,11 +61,14 @@ class AppleAdsPlatform extends Command
         return match ($operation) {
             'accounts:discover' => ['GET', 'acls', [], false],
             'campaigns:create' => ['POST', 'campaigns', $this->requiredPayload($payload), true],
+            'adgroups:list' => ['POST', 'adgroups/query', $this->campaignQuery($payload), false],
             'adgroups:create' => ['POST', 'adgroups', $this->requiredPayload($payload), true],
             'keywords:create' => ['POST', 'keywords', $this->requiredPayload($payload), true],
             'keywords:update' => ['PUT', 'keywords/'.$this->requiredOption('keyword-id'), $this->requiredPayload($payload), true],
+            'negative-keywords:create' => ['POST', 'negative-keywords', $this->requiredPayload($payload), true],
             'keywords:list' => ['POST', 'keywords/query', $this->keywordQuery($payload), false],
             'reports:campaigns' => ['POST', 'reports/apps/campaigns/query', $this->reportQuery($payload, $operation), false],
+            'reports:adgroups' => ['POST', 'reports/apps/adgroups/query', $this->reportQuery($payload, $operation), false],
             'reports:keywords' => ['POST', 'reports/apps/keywords/query', $this->reportQuery($payload, $operation), false],
             'reports:search-terms' => ['POST', 'reports/apps/searchterms/query', $this->reportQuery($payload, $operation), false],
             default => throw new \InvalidArgumentException('Unsupported operation.'),
@@ -77,6 +80,17 @@ class AppleAdsPlatform extends Command
         $field = $this->option('adgroup-id') ? 'adGroupId' : 'campaignId';
         $value = $this->option('adgroup-id') ?: $this->requiredOption('campaign-id');
         $payload['filters'] = array_merge($payload['filters'] ?? [], [['field' => $field, 'operator' => 'EQUALS', 'value' => (int) $value]]);
+
+        return $payload;
+    }
+
+    private function campaignQuery(array $payload): array
+    {
+        $payload['filters'] = array_merge($payload['filters'] ?? [], [[
+            'field' => 'campaignId',
+            'operator' => 'EQUALS',
+            'value' => (int) $this->requiredOption('campaign-id'),
+        ]]);
 
         return $payload;
     }

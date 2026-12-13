@@ -39,3 +39,26 @@ Use one entry for every material product-page, pricing, campaign, ad-group, keyw
 - **Hypothesis:** none; this establishes country-level proceeds before the first controlled acquisition test.
 - **Result:** 15 first-time paid units. DE generated 4 units and 22.84 EUR in developer proceeds (5.71 EUR per unit); US generated 6 units and 35.64 USD (5.94 USD per unit). No DE paid unit occurred during MC delivery on 2026-12-10 through 2026-12-12.
 - **Decision:** retain DE as the first market. Set a working DE CPA target of 3.50 EUR or lower; do not lower price or raise CPA yet.
+
+## 2026-12-13 — Test 1 audit and dry run prepared
+
+- **Scope:** DE campaign `MC` (`2143733266`) and CA campaign `Discovery` (`2144876898`).
+- **Change:** none. Read ad-group configuration and performance; generated local dry runs only.
+- **Finding:** MC Manual (`2149742821`) generated all 179 impressions, 7 taps, and 0.87 EUR spend. Its Automated Search Match group (`2147793814`) and Discovery Automated Search Match group (`2151839155`) generated no delivery.
+- **Draft:** [Test 1 — DE Core Exact](test-1-de-core-exact-draft.md) creates an isolated DE manual exact-keyword group and adds the exact campaign negative `hello neighbor`.
+- **Decision:** wait for explicit approval before applying Phase A or the negative keyword. Phase B follows only after Phase A returns the new ad-group ID.
+
+## 2026-12-13 — Test 1 Phase A initial submission rejected
+
+- **Scope:** DE campaign `MC` (`2143733266`).
+- **Change:** none. Apple rejected the create request before applying it because the Platform API requires a non-null `startTime`.
+- **Decision:** add the current UTC start time to the documented payload and re-run the dry run before submitting the already approved creation again.
+
+## 2026-12-13 — Test 1 Phase A and C applied
+
+- **Scope:** DE campaign `MC` (`2143733266`).
+- **Change:** created manual ad group `DE — Core Exact — Test 1` (`2153563724`) with Search Match off, iPhone/iPad targeting, and the inherited Maximize Conversions strategy. Added exact campaign negative `hello neighbor` (`2388659255`).
+- **Hypothesis:** isolate core-intent exact matching and exclude the observed irrelevant competitor query without changing the existing broad and Search Match groups.
+- **Guardrail:** no budget or CPA change; Phase B keywords remain uncreated pending explicit approval.
+- **Result:** both resources were accepted by Apple and report `RUNNING` / `ENABLED`.
+- **Decision:** prepare and review the six Phase B exact-keyword payloads before applying them.
