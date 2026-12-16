@@ -43,6 +43,16 @@ return [
         'base_url' => env('ASC_BASE_URL', 'https://api.appstoreconnect.apple.com'),
     ],
 
+    'steamworks' => [
+        // Financial API Group key, created in Steamworks under Manage Groups.
+        'financial_api_key' => env('STEAMWORKS_FINANCIAL_API_KEY'),
+        'base_url' => env('STEAMWORKS_FINANCIAL_BASE_URL', 'https://partner.steam-api.com'),
+        // Optional publisher key associated with the app; it raises the reviews API rate limit.
+        'web_api_key' => env('STEAMWORKS_WEB_API_KEY'),
+        'app_id' => env('STEAMWORKS_APP_ID'),
+        'reviews_base_url' => env('STEAMWORKS_REVIEWS_BASE_URL', 'https://api.steampowered.com'),
+    ],
+
     'apple_ads' => [
         'client_id' => env('APPLE_ADS_CLIENT_ID'),
         'team_id' => env('APPLE_ADS_TEAM_ID'),

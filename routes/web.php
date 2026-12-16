@@ -8,7 +8,6 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
@@ -19,6 +18,7 @@ Route::get('/sales', \App\Livewire\Sales\Index::class)->name('sales.index');
 Route::get('/sales/dailySummary', \App\Livewire\Sales\Dailysummary::class)->name('sales.daily');
 
 Route::get('/search', \App\Livewire\Appstore\Search::class)->name('appstore.search');
+Route::get('/steam/reviews', \App\Livewire\Steamworks\Reviews::class)->name('steamworks.reviews');
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');
