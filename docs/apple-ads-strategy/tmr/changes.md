@@ -71,3 +71,24 @@ Use one entry for every material product-page, pricing, campaign, ad-group, keyw
 - **Guardrail:** no keyword-level bids, budget, or CPA change. Cumulative Test 1 spend is capped at 20 EUR.
 - **Result:** all six keyword resources are `RUNNING`; their IDs are documented in the Test 1 file.
 - **Decision:** collect read-only Apple Ads and App Store Connect data on 2026-12-20 and 2026-12-27 before making another material change.
+
+## 2026-12-19 — Test 1 interim read-only review
+
+- **Scope:** DE campaign `MC` (`2143733266`), with Test 1 ad group `DE — Core Exact — Test 1` (`2153563724`); reporting window 2026-12-13 through 2026-12-18.
+- **Change:** none. Read Apple Ads delivery, keyword/search-term reports, and direct App Store Connect daily Sales and Trends reports; no data was persisted locally.
+- **Result:** the campaign delivered 291 impressions, 14 taps, and 2.90 EUR spend (4.81% TTR; 0.21 EUR CPT), with zero attributed installs. All delivery came from the existing `Manual` group. Test 1 and its six exact keywords remained `RUNNING` but had zero impressions, taps, or spend. The only reported concrete search term was the relevant `monkey island` from the existing broad `monkey island` keyword (32 impressions, 1 tap, 0.21 EUR, zero installs). App Store Connect reported four first-time paid units during 13–16 December (DE: two; NL: one; AU: one); none on 17–18 December. This is correlation only, not Apple Ads attribution.
+- **Decision:** no bid, CPA, budget, keyword, or price change. The Test 1 sample is still zero, while the campaign has only 14 taps; retain the planned seven-day review on 2026-12-20.
+
+## 2026-12-20 — Test 1 seven-day review
+
+- **Scope:** DE campaign `MC` (`2143733266`) and Test 1 ad group `DE — Core Exact — Test 1` (`2153563724`); complete reporting through 2026-12-19.
+- **Change:** none. Read Apple Ads campaign, keyword, and search-term reports plus direct App Store Connect Sales and Trends reports; no data was persisted locally.
+- **Result:** MC reached 336 impressions, 17 taps, and 3.74 EUR spend (5.06% TTR; 0.22 EUR CPT), with zero attributed installs. The additional day contributed 45 impressions, 3 taps, and 0.84 EUR, again without an install. Test 1's keyword report remains empty: the exact group has not received delivery or spend. The sole concrete search term remains the relevant `monkey island` from the existing Manual broad keyword. App Store Connect still reports the four first-time paid units observed on 13–16 December and none on 17–19; this remains correlation, not ads attribution.
+- **Decision:** keep all settings unchanged through the 14-day review. The campaign is below the 30-tap and 20-EUR guardrails, while Test 1 has no auction sample; do not infer that the exact keywords fail or adjust bids/CPA before a focused delivery diagnosis.
+
+## 2026-12-22 — Test 1 nine-day read-only review
+
+- **Scope:** DE campaign `MC` (`2143733266`) and Test 1 ad group `DE — Core Exact — Test 1` (`2153563724`); complete Apple Ads reporting through 2026-12-21.
+- **Change:** none. Read campaign, ad-group, keyword, search-term, and direct App Store Connect reports; no data was persisted locally.
+- **Result:** MC reached 417 impressions, 22 taps, and 4.87 EUR spend (5.28% TTR; 0.22 EUR CPT), with zero attributed installs. All delivery still belongs to the existing Manual group. Test 1's six exact keywords remain `RUNNING` but have no reported delivery. `monkey island` broad is the largest spender (105 impressions, 8 taps, 1.67 EUR) and `point and click adventure` broad has 21 impressions, 3 taps, and 0.40 EUR; neither generated an attributed install. Direct Sales and Trends reports show seven first-time paid TMR units from 13–20 December, including three in DE; these cannot be attributed to Apple Ads.
+- **Decision:** make no remote change before the scheduled 14-day review. If Test 1 is still at zero delivery on 2026-12-27, treat this as an auction-delivery problem rather than a keyword-conversion result and prepare one narrowly scoped, explicitly approved delivery diagnostic.

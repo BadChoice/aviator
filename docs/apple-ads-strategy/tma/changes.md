@@ -42,3 +42,10 @@ Use one entry for every material product-page, pricing, campaign, ad-group, keyw
 - **Evaluation window:** activated 2026-12-13; checks on 2026-12-20 and 2026-12-27.
 - **Result:** Apple accepted the ad group and all six keywords. Each is `RUNNING`; performance is pending.
 - **Decision:** collect read-only Apple Ads and App Store Connect data before another material change.
+
+## 2026-12-22 — Test 1 nine-day read-only review
+
+- **Scope:** DE campaign `TMA - MC` (`2144160696`) and Test 1 exact ad group (`2153565183`); complete Apple Ads reporting through 2026-12-21.
+- **Change:** none. Read campaign, ad-group, keyword, search-term, and direct App Store Connect reports; no data was persisted locally.
+- **Result:** the campaign recorded 243 impressions, 15 taps, 8.09 EUR spend, and one new download. The existing Automated group generated that install at 2.15 EUR CPI; its observed `monkey island` search term produced 48 impressions, 3 taps, 1.56 EUR spend, and the same one install. The new exact group produced 138 impressions, 11 taps, and 5.94 EUR spend with zero installs; nearly all delivery was `point and click adventure` (127 impressions, 10 taps, 5.47 EUR), plus one tap from `point and click spiel`. Direct Sales and Trends reports show six first-time paid TMA units from 13–20 December, four in DE; this is correlation, not ads attribution.
+- **Decision:** keep the Automated group active and make no CPA, budget, or price change. The Automated `monkey island` signal is promising but only one install; do not exclude it. Keep the exact test unchanged until the 14-day review, then decide whether a separately measured competitor-intent test is justified.

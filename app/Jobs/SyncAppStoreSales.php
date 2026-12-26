@@ -31,7 +31,9 @@ class SyncAppStoreSales implements ShouldQueue
             $connect = AppStoreConnect::make();
 
             $vendorId = (string) config('services.app_store_connect.vendor_id');
-            $date = $this->date ? CarbonImmutable::parse($this->date) : now()->subDay(2)->startOfDay();
+            $date = $this->date
+                ? CarbonImmutable::parse($this->date)
+                : now('America/Los_Angeles')->subDays(2)->startOfDay();
 
             $rows = $connect->salesReports(vendorId: $vendorId, date: $date);
         }

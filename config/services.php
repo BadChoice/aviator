@@ -53,6 +53,10 @@ return [
         'reviews_base_url' => env('STEAMWORKS_REVIEWS_BASE_URL', 'https://api.steampowered.com'),
     ],
 
+    'daily_stats' => [
+        'recipients' => env('DAILY_STATS_RECIPIENTS', ''),
+    ],
+
     'apple_ads' => [
         'client_id' => env('APPLE_ADS_CLIENT_ID'),
         'team_id' => env('APPLE_ADS_TEAM_ID'),

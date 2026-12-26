@@ -30,7 +30,9 @@ class SalesSync extends Command
     public function handle(): int
     {
         $dateOption = $this->option('date');
-        $date = $dateOption ? Carbon::parse($dateOption) : null;
+        $date = $dateOption
+            ? Carbon::parse($dateOption)
+            : now('America/Los_Angeles')->subDays(2)->startOfDay();
 
         $syncSales = new SyncAppStoreSales($date);
         $normalizeProceeds = new UpdateSalesNormalizedProceeds($date, onlyMissing: false);

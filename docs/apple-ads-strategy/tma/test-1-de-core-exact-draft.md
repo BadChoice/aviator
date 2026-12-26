@@ -45,3 +45,7 @@ These terms cover the game’s actual category, interaction style, comedy, and s
 ## Review dates
 
 Review read-only Apple Ads and App Store Connect data on 2026-12-20 (7 days) and 2026-12-27 (14 days). Do not make another material change before then unless the 20 EUR test cap is reached or search terms are clearly irrelevant.
+
+## Nine-day review — 2026-12-22
+
+The exact group has genuine delivery: 138 impressions, 11 taps, and 5.94 EUR spend, but no installs. Delivery is concentrated in `point and click adventure` (127 impressions, 10 taps, 5.47 EUR); `point and click spiel` generated one further tap, and the other four terms have no reported delivery. The Automated group generated one new download at 2.15 EUR CPI, with `monkey island` the observed search-term signal. Keep both groups unchanged until the 14-day review: the samples are too small to pause, scale, or change the CPA goal.
